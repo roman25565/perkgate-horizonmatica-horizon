@@ -1,6 +1,6 @@
 # Perk Gate: Horizonmatica printer
 
-A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.3 in Rust), built for Horizon Nightly 2026-12-06 (`11cd443`), mod API 0.2. Mod id: `perkgate_horizonmatica`, version 0.1.0.
+A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.3 in Rust), built for Horizon Nightly 2026-12-06 (`11cd443`), mod API 0.2. Mod id: `perkgate_horizonmatica`, version 0.2.1.
 
 A small add-on for the Hub server. [Horizonmatica](https://playhorizon.dev/mods/horizonmatica) by keksi2k stays as it is: schematics, overlay, verifier and material lists work for everyone. Only its **printer** (automatic block placing) is kept off until the player has learnt the progression perk *Printer* on the server.
 
@@ -18,7 +18,7 @@ MIT licensed.
 
 ## Install
 
-From the release page: put `perkgate_horizonmatica-0.1.0.hmod` in your instance's `horizon-native-mods` folder, enable it in `horizon-mods.txt` (`mod.perkgate_horizonmatica:true`) and build with the Horizon Launcher:
+From the release page: put `perkgate_horizonmatica-0.2.1.hmod` in your instance's `horizon-native-mods` folder, enable it in `horizon-mods.txt` (`mod.perkgate_horizonmatica:true`) and build with the Horizon Launcher:
 
 ```sh
 horizon-launcher native-build --instance <instance> --version nightly-2026-12-06-11cd443 --trust-native-code
