@@ -1,0 +1,51 @@
+# Build proof: perkgate_horizonmatica 0.2.1
+date: 2026-12-22T09:41:04Z
+host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+launcher: horizon-launcher 0.2.109
+source: https://github.com/roman25565/perkgate-horizonmatica-horizon at v0.2.1 (95cfd4f8f2d3986763538516782179e1559dedcd)
+Note: switching to '95cfd4f8f2d3986763538516782179e1559dedcd'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+game = "26.3"
+horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+--- cargo horizon-mod build (in mod/)
+SDK 11cd443 (build 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be) in ./.horizon/sdk
+Built ./target/horizon-mod/perkgate_horizonmatica.hmod
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+exit 0
+built   864475a371ed2f2f459eb37f72f096a07c05840da56391ffec9719ab2cd97c6e
+release 864475a371ed2f2f459eb37f72f096a07c05840da56391ffec9719ab2cd97c6e (perkgate_horizonmatica-0.2.1.hmod)
+MATCH: the release file is byte for byte the package built from the tag
+--- cargo horizon-mod check <release file>
+perkgate_horizonmatica 0.2.1 (native-mod, format native-1/11cd4438f756aa5ed1fb90802dfde0cf7a9e38be/e59da9094f0c2fdda6c627fe9eff22dec6a906f0, for 26.3)
+  25302 bytes, SHA-256 864475a371ed2f2f459eb37f72f096a07c05840da56391ffec9719ab2cd97c6e, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+--- horizon-launcher native-build (client, nightly-2026-12-06-11cd443)
+perkgate_horizonmatica.hmod
+serverkeys-0.14.5.hmod
+Using the mod tools for the Dec 6 update kept from an earlier build
+Prebuilt game: only the mods compile (optimized)
+Compiling the mods against the prebuilt game
+Compiling serverkeys (1 of 2)
+Compiling perkgate_horizonmatica (2 of 2)
+Installing the build
+Your mods are built (took 2 s).
+native-11cd443-68c11789411c built and selected for its instance.
+exit 0
