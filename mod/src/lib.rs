@@ -1,12 +1,11 @@
-//! Perk gate for Horizonmatica (the registry mod `horizonmatica`, unchanged): on a server with
+//! Perk gate for Horizonmatica (our `horizonmatica_plus`, Horizonmatica+ 0.6.2 or later): on a server with
 //! progression, Horizonmatica opens only with the "Принтер" perk (`client = "printer"` in
 //! progression's table). Without it its menu closes as it opens, its keys do nothing and its
 //! `/hm` (`/horizonmatica`) commands are refused, so no schematic loads and the printer can't run.
 //!
 //! Single player (no perk list from the server) is not gated. It reads the perks serverkeys got
-//! from the server; Horizonmatica's own code is not touched. The perk's tiers are the printer's
-//! speed: another mod can't change Horizonmatica's settings, so a click of the printer that comes
-//! sooner than the tier allows is refused.
+//! from the server. The perk's tiers are the printer's speed: Horizonmatica is told the least ticks
+//! between two blocks (`horizonmatica_plus::set_pace`), whatever its own setting says.
 //!
 //! Its language files hold Horizonmatica's own Ukrainian and Russian texts (`horizonmatica.*`),
 //! which it ships without.
@@ -14,20 +13,16 @@
 use mod_api::*;
 use std::sync::Mutex;
 
-const TARGET: &str = "horizonmatica";
+const TARGET: &str = "horizonmatica_plus";
 const PERK: &str = "printer";
 /// The least ticks between two blocks of the printer at tiers I, II and III (it asks for 3 unless
 /// told otherwise: `/hm printer speed`, or its menu).
-const PACE: [u64; 3] = [3, 2, 1];
+const PACE: [u32; 3] = [3, 2, 1];
 
 static SAID: Mutex<(u64, u64)> = Mutex::new((0, 0));
-/// The tick of the printer's last click that went through.
-static PRINTED: Mutex<u64> = Mutex::new(0);
-
-/// Whether the printer may click at tick `now` having clicked at `last`.
-fn may_print(tier: u32, last: u64, now: u64) -> bool {
-    let Some(tier) = (tier as usize).checked_sub(1) else { return false };
-    last == 0 || now <= last || now - last >= PACE[tier.min(PACE.len() - 1)]
+/// The least ticks between two blocks at the perk's tier; no perk list from the server: no limit.
+fn pace(tier: Option<u32>) -> u32 {
+    tier.map_or(1, |t| PACE[(t.max(1) as usize - 1).min(PACE.len() - 1)])
 }
 
 fn locked() -> bool {
@@ -65,6 +60,8 @@ impl Hooks for PerkGateHorizonmatica {
     #[listener(priority = 100)]
     fn client_tick_pre(&self, host: &mut dyn ClientHost, _: &mut ClientTickPreEvent) {
         SAID.lock().unwrap().0 += 1;
+        #[cfg(feature = "horizonmatica_plus")]
+        horizonmatica_plus::set_pace(pace(serverkeys::client_perk_tier(PERK)));
         if !locked() {
             return;
         }
@@ -87,25 +84,6 @@ impl Hooks for PerkGateHorizonmatica {
         }
     }
 
-    /// The printer's clicks (its taps of the use button are over before the tick that carries
-    /// them out, so the button is up): no closer together than the perk's tier lets. Stopped
-    /// here nothing goes to the server; `RightClickBlock` is too late for that.
-    #[listener(priority = 100)]
-    fn interaction_key_mapping_triggered(&self, host: &mut dyn ClientHost, event: &mut InteractionKeyMappingTriggeredEvent) -> Flow {
-        if event.key != InteractionKey::Use || !host.playing() || host.mapping("key.use").ok().flatten().is_none_or(|k| k.down) {
-            return Flow::Continue;
-        }
-        let Some(tier) = serverkeys::client_perk_tier(PERK) else { return Flow::Continue };
-        let now = SAID.lock().unwrap().0;
-        let mut last = PRINTED.lock().unwrap();
-        if may_print(tier.max(1), *last, now) {
-            *last = now;
-            return Flow::Continue;
-        }
-        event.swing_hand = false;
-        Flow::Cancel
-    }
-
     #[listener(priority = 100)]
     fn command(&self, host: &mut dyn ClientHost, event: &mut CommandEvent<'_>) -> Flow {
         if locked() && horizonmatica_command(event.command) {
@@ -120,12 +98,7 @@ impl Hooks for PerkGateHorizonmatica {
 mod tests {
     #[test]
     fn pace() {
-        let blocks = |tier: u32| {
-            let mut last = 0;
-            (1..=60u64).filter(|t| super::may_print(tier, last, *t).then(|| last = *t).is_some()).count()
-        };
-        assert_eq!([blocks(1), blocks(2), blocks(3)], [20, 30, 60]);
-        assert!(!super::may_print(0, 0, 5));
+        assert_eq!([None, Some(0), Some(1), Some(2), Some(3), Some(9)].map(super::pace), [1, 3, 3, 2, 1, 1]);
     }
 
     #[test]

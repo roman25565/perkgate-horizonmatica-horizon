@@ -1,14 +1,10 @@
 {
   "schema": 1,
-  "made_for": "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be",
+  "made_for": "fe2aeab55844548807f4d4569ef6d4eae54906b1",
   "entries": [
     {
       "id": "capability:registries",
       "hash": "2d511d9adee14cb3f84921d93b664c15"
-    },
-    {
-      "id": "handle:Block::new",
-      "hash": "50d067ccb3b44cba9e1679121f3f445f"
     },
     {
       "id": "handle:text::Text::literal",
@@ -21,14 +17,6 @@
     {
       "id": "handle:text::Text::translate",
       "hash": "00c587ab711b7add809c50400f0a10c2"
-    },
-    {
-      "id": "hook:blocks",
-      "hash": "21bf9da189f8c75f62a97d22a2a1e124"
-    },
-    {
-      "id": "hook:blocks.blocks",
-      "hash": "8ae83a8910d9b7357ef9e3026e184e52"
     },
     {
       "id": "hook:client_tick_post",
@@ -47,24 +35,8 @@
       "hash": "d7a6e80725118454062c472c1fcac134"
     },
     {
-      "id": "hook:interaction_key_mapping_triggered",
-      "hash": "b4fe1dfcd555df503198ca6a14e24014"
-    },
-    {
-      "id": "hook:interaction_key_mapping_triggered.key",
-      "hash": "d6baeded38cd3602e5108542d83ca95a"
-    },
-    {
-      "id": "hook:interaction_key_mapping_triggered.swing_hand",
-      "hash": "61e848dc2786d5da7729b97fd7ddba5c"
-    },
-    {
       "id": "macro:horizon_mod",
       "hash": "dd5820eaf44c3c9cddcad4d85933fca4"
-    },
-    {
-      "id": "method:Hooks::blocks",
-      "hash": "4fab77f1c6734e8b12e2bfbdd11d76de"
     },
     {
       "id": "method:Hooks::client_tick_post",
@@ -79,26 +51,8 @@
       "hash": "977f43eff41505b552536a1cce740cc5"
     },
     {
-      "id": "method:Hooks::interaction_key_mapping_triggered",
-      "hash": "871ef719bc2d93ef90b814b720274e2f"
-    },
-    {
       "id": "method:prelude::ClientInputClientHost::consume_click",
       "hash": "14f0983306e4b7449f592966b18eca9a",
-      "reached_from": [
-        "trait:ClientHost"
-      ]
-    },
-    {
-      "id": "method:prelude::ClientInputClientHost::mapping",
-      "hash": "ace7057dc6dca3be723de1e66c3e6954",
-      "reached_from": [
-        "trait:ClientHost"
-      ]
-    },
-    {
-      "id": "method:prelude::ClientInputClientHost::playing",
-      "hash": "c0934accea6226e6530f30862c1ba455",
       "reached_from": [
         "trait:ClientHost"
       ]
@@ -156,69 +110,18 @@
       "hash": "61a7d7c2aae004ff03e2ad1c845b864d"
     },
     {
-      "id": "type:Block",
-      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "impls": [
-        "Clone",
-        "Debug",
-        "Declaration",
-        "Default",
-        "PartialEq"
-      ],
-      "built": "none"
-    },
-    {
-      "id": "type:BlockProperties",
-      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "impls": [
-        "Clone",
-        "Debug",
-        "Default",
-        "PartialEq"
-      ],
-      "built": "none"
-    },
-    {
-      "id": "type:BlockShapes",
-      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "impls": [
-        "Clone",
-        "Debug",
-        "PartialEq"
-      ],
-      "built": "none"
-    },
-    {
-      "id": "type:BlockStateProperty",
-      "hash": "c47d1a51ade6c43ffcc109e6315c4a87",
-      "impls": [
-        "Clone",
-        "Debug",
-        "PartialEq"
-      ]
-    },
-    {
-      "id": "type:BlocksEvent",
-      "hash": "b85c928b116ba7e2e6348f4381fa8060",
-      "built": "none"
-    },
-    {
-      "id": "type:BlocksEvent.blocks",
-      "hash": "4ff13958c099f593958ce42cbc15f042"
-    },
-    {
       "id": "type:ClientTickPostEvent",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "built": "full",
       "fields_hash": "e3b0c44298fc1c149afbf4c8996fb924",
-      "built_at": "src/lib.rs:83"
+      "built_at": "src/lib.rs:80"
     },
     {
       "id": "type:ClientTickPreEvent",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "built": "full",
       "fields_hash": "e3b0c44298fc1c149afbf4c8996fb924",
-      "built_at": "src/lib.rs:66"
+      "built_at": "src/lib.rs:61"
     },
     {
       "id": "type:CommandEvent",
@@ -229,7 +132,7 @@
         "command",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:110"
+      "built_at": "src/lib.rs:88"
     },
     {
       "id": "type:CommandEvent.command",
@@ -242,137 +145,6 @@
         "From<&item::item_stack::Components>",
         "TryFrom<Tag>"
       ]
-    },
-    {
-      "id": "type:Hand",
-      "hash": "af455f1820bb58d85b99556cba897a90",
-      "impls": [
-        "Clone",
-        "Copy",
-        "Debug",
-        "Eq",
-        "PartialEq"
-      ]
-    },
-    {
-      "id": "type:InteractionAttempt",
-      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
-      "impls": [
-        "Clone",
-        "Copy",
-        "Debug",
-        "Eq",
-        "PartialEq"
-      ]
-    },
-    {
-      "id": "type:InteractionKey",
-      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
-      "impls": [
-        "Clone",
-        "Copy",
-        "Debug",
-        "Eq",
-        "PartialEq"
-      ]
-    },
-    {
-      "id": "type:InteractionKey.Use",
-      "hash": "d05e79099d33a6d81a031f78cdb355ef"
-    },
-    {
-      "id": "type:InteractionKeyMappingTriggeredEvent",
-      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "built": "full",
-      "fields_hash": "78ea0e9c375de7a1abe11822686d75fa",
-      "fields": [
-        "key",
-        "hand",
-        "attempt",
-        "swing_hand",
-        "cancelled"
-      ],
-      "built_at": "src/lib.rs:94"
-    },
-    {
-      "id": "type:InteractionKeyMappingTriggeredEvent.key",
-      "hash": "c17720f06fb195faa081221c97d80396"
-    },
-    {
-      "id": "type:InteractionKeyMappingTriggeredEvent.swing_hand",
-      "hash": "9e0fd58bd72c2b5817edec4bf872c88a"
-    },
-    {
-      "id": "type:KeyMapping",
-      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "impls": [
-        "Clone",
-        "Debug"
-      ],
-      "built": "none"
-    },
-    {
-      "id": "type:KeyMapping.down",
-      "hash": "fedace4dead6d0dcca9b506c652c4cd0"
-    },
-    {
-      "id": "type:PushReaction",
-      "hash": "7f9fe1b790f22ee061a44f7a8550370d",
-      "impls": [
-        "Clone",
-        "Debug",
-        "PartialEq"
-      ]
-    },
-    {
-      "id": "type:RandomTicks",
-      "hash": "f8237eeab083de4ddbd4116accf3168c",
-      "impls": [
-        "Clone",
-        "Debug",
-        "PartialEq"
-      ]
-    },
-    {
-      "id": "type:RegistrationContext",
-      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "impls": [
-        "RegistrationContextNew"
-      ],
-      "built": "none"
-    },
-    {
-      "id": "type:RenderShape",
-      "hash": "2b02ee46af5251d8cc905379e70eabf3",
-      "impls": [
-        "Clone",
-        "Debug",
-        "PartialEq"
-      ]
-    },
-    {
-      "id": "type:ShapeEntityKind",
-      "hash": "75da8c2adbd0c1ef173d22a1f8d5683f",
-      "impls": [
-        "Clone",
-        "Copy",
-        "Debug",
-        "Eq",
-        "Ord",
-        "PartialEq",
-        "PartialOrd"
-      ]
-    },
-    {
-      "id": "type:StateLight",
-      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "impls": [
-        "Clone",
-        "Debug",
-        "Default",
-        "PartialEq"
-      ],
-      "built": "none"
     },
     {
       "id": "type:Tag",
