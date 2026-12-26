@@ -114,14 +114,14 @@
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "built": "full",
       "fields_hash": "e3b0c44298fc1c149afbf4c8996fb924",
-      "built_at": "src/lib.rs:80"
+      "built_at": "src/lib.rs:85"
     },
     {
       "id": "type:ClientTickPreEvent",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "built": "full",
       "fields_hash": "e3b0c44298fc1c149afbf4c8996fb924",
-      "built_at": "src/lib.rs:61"
+      "built_at": "src/lib.rs:62"
     },
     {
       "id": "type:CommandEvent",
@@ -132,7 +132,7 @@
         "command",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:88"
+      "built_at": "src/lib.rs:93"
     },
     {
       "id": "type:CommandEvent.command",

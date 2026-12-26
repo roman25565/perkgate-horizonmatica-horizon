@@ -1,7 +1,8 @@
 //! Perk gate for Horizonmatica (our `horizonmatica_plus`, Horizonmatica+ 0.6.2 or later): on a server with
 //! progression, Horizonmatica opens only with the "Принтер" perk (`client = "printer"` in
-//! progression's table). Without it its menu closes as it opens, its keys do nothing and its
-//! `/hm` (`/horizonmatica`) commands are refused, so no schematic loads and the printer can't run.
+//! progression's table). Without it its menu closes as it opens, its keys do nothing, its
+//! `/hm` (`/horizonmatica`) commands are refused, and (0.6.3, `set_locked`) its selection tool,
+//! easy place and outlines are off, so no schematic loads, no area is marked and the printer can't run.
 //!
 //! Single player (no perk list from the server) is not gated. It reads the perks serverkeys got
 //! from the server. The perk's tiers are the printer's speed: Horizonmatica is told the least ticks
@@ -62,6 +63,10 @@ impl Hooks for PerkGateHorizonmatica {
         SAID.lock().unwrap().0 += 1;
         #[cfg(feature = "horizonmatica_plus")]
         horizonmatica_plus::set_pace(pace(serverkeys::client_perk_tier(PERK)));
+        // Without the perk the selection tool, easy place and the outlines are off too: they go
+        // by the mouse and the drawing, not by the keys taken below.
+        #[cfg(feature = "horizonmatica_plus")]
+        horizonmatica_plus::set_locked(locked());
         if !locked() {
             return;
         }

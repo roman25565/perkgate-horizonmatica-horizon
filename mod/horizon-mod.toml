@@ -1,6 +1,6 @@
 id = "perkgate_horizonmatica"
 name = "Замок принтера Horizonmatica за перком"
-version = "0.3.0"
+version = "0.3.1"
 description = "The Horizonmatica printer switches on with the progression perk Printer."
 authors = ["roman25565"]
 license = "MIT"
@@ -16,4 +16,4 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [dependencies]
 serverkeys = { version = "^0.14.1", reason = "reads the perks the server sent (client_perk_tier)" }
-horizonmatica_plus = { version = "^0.6.2", optional = true, side = "client", order = "none", reason = "the perk's tier sets the printer's pace (set_pace)" }
+horizonmatica_plus = { version = "^0.6.3", optional = true, side = "client", order = "none", reason = "the perk's tier sets the printer's pace (set_pace)" }
