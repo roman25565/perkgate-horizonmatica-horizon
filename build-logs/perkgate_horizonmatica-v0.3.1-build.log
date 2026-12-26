@@ -1,0 +1,65 @@
+# Build proof: perkgate_horizonmatica 0.3.1
+date: 2026-12-26T11:55:13Z
+host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+launcher: horizon-launcher 0.2.125
+source: https://github.com/roman25565/perkgate-horizonmatica-horizon at v0.3.1 (a597c3018dbffdbe3a75f924c2f8ed3e083edc31)
+Note: switching to 'a597c3018dbffdbe3a75f924c2f8ed3e083edc31'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+game = "26.4.1"
+horizon = "fe2aeab55844548807f4d4569ef6d4eae54906b1"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+--- cargo horizon-mod build (in mod/)
+SDK fe2aeab (build fe2aeab55844548807f4d4569ef6d4eae54906b1) in ./.horizon/sdk
+Built ./target/horizon-mod/perkgate_horizonmatica.hmod
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+error: compiling native mod `perkgate_horizonmatica` failed (see ./target/horizon-mod/native/fe2aeab55844/build.log):
+error[E0433]: cannot find module or crate `serverkeys` in this scope
+  --> ./target/horizon-mod/native/fe2aeab55844/staged/perkgate_horizonmatica/src/lib.rs:30:5
+   |
+30 |     serverkeys::client_perk_tier(PERK) == Some(0)
+   |     ^^^^^^^^^^ use of unresolved module or unlinked crate `serverkeys`
+   |
+   = help: you might be missing a crate named `serverkeys`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0433`.
+
+exit 1
+built   56f3658651f19d6002ab90afea474da1b4c8bc0f4927fe60211ba82c7456de20
+release 56f3658651f19d6002ab90afea474da1b4c8bc0f4927fe60211ba82c7456de20 (perkgate_horizonmatica-0.3.1.hmod)
+MATCH: the release file is byte for byte the package built from the tag
+--- cargo horizon-mod check <release file>
+perkgate_horizonmatica 0.3.1 (native-mod, format native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c, for 26.4.1)
+  24633 bytes, SHA-256 56f3658651f19d6002ab90afea474da1b4c8bc0f4927fe60211ba82c7456de20, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+--- horizon-launcher native-build (client, nightly-2026-12-24-ee172b7, launcher 0.2.125)
+horizonmatica_plus-0.6.3.hmod
+perkgate_horizonmatica.hmod
+serverkeys-0.14.6.hmod
+Registry dependencies are native code. Their build scripts and proc macros run during compilation, before the game starts.
+
+Build scripts: crc32fast 1.5.6
+
+Proc macros: None
+Installing the build
+Your mods are built (took 11 s).
+native-ee172b7-dd3adea20545 built and selected for its instance.
+exit 0
